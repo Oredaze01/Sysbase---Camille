@@ -5,7 +5,11 @@
     "theme": "Bash",
     "question": "Qu'est-ce que le shebang et comment rendre un script exécutable ?",
     "answer": "Le **shebang** est la 1ʳᵉ ligne `#!/bin/bash` : elle indique l'interpréteur. Pour exécuter le script : **`chmod +x script.sh`** (le rend exécutable) puis **`./script.sh`**.",
-    "tags": ["bash", "shebang", "chmod"],
+    "tags": [
+      "bash",
+      "shebang",
+      "chmod"
+    ],
     "difficulty": "easy"
   },
   {
@@ -14,7 +18,10 @@
     "theme": "Bash",
     "question": "Que valent `$1`, `$@`, `$#` et `$0` dans un script Bash ?",
     "answer": "**`$0`** = nom du script, **`$1`** (et `$2`…) = arguments positionnels, **`$@`** = tous les arguments, **`$#`** = leur nombre. Ex. : `./script.sh /data` → `$1` vaut `/data`.",
-    "tags": ["bash", "arguments"],
+    "tags": [
+      "bash",
+      "arguments"
+    ],
     "difficulty": "medium"
   },
   {
@@ -23,7 +30,11 @@
     "theme": "Bash",
     "question": "Que contient `$?` après une commande, et que signifie sa valeur ?",
     "answer": "**`$?`** contient le **code de retour** de la dernière commande. **`0` = succès**, toute valeur **≠ 0** signale une erreur. `exit 0` termine un script en succès.",
-    "tags": ["bash", "code de retour", "exit"],
+    "tags": [
+      "bash",
+      "code de retour",
+      "exit"
+    ],
     "difficulty": "medium"
   },
   {
@@ -32,7 +43,11 @@
     "theme": "Bash",
     "question": "Quels tests Bash pour comparer des nombres vs des chaînes vs des fichiers ?",
     "answer": "**Nombres** : `-eq -ne -lt -gt -le -ge`. **Chaînes** : `=` `!=`, `-z` (vide) / `-n` (non vide). **Fichiers** : `-f` (fichier existe) / `-d` (dossier existe). Toujours guillemeter : `[ \"$x\" -ge 18 ]`.",
-    "tags": ["bash", "conditions", "test"],
+    "tags": [
+      "bash",
+      "conditions",
+      "test"
+    ],
     "difficulty": "hard"
   },
   {
@@ -41,7 +56,11 @@
     "theme": "Bash",
     "question": "Comment capturer la sortie d'une commande dans une variable Bash ?",
     "answer": "Avec la substitution de commande **`$(...)`** : `maintenant=$(date)`. (L'ancienne syntaxe avec des accents graves `` `date` `` existe aussi mais `$(...)` est recommandée car imbricable.)",
-    "tags": ["bash", "substitution", "variables"],
+    "tags": [
+      "bash",
+      "substitution",
+      "variables"
+    ],
     "difficulty": "medium"
   },
   {
@@ -50,7 +69,10 @@
     "theme": "PowerShell",
     "question": "Comment sont nommées les cmdlets PowerShell ?",
     "answer": "Sur le modèle **`Verbe-Nom`** : `Get-Process`, `Stop-Service`, `New-Item`… Les verbes sont standardisés (`Get`, `Set`, `New`, `Remove`, `Start`, `Stop`…), ce qui les rend prévisibles. `Get-Command` et `Get-Help` aident à les découvrir.",
-    "tags": ["PowerShell", "cmdlet"],
+    "tags": [
+      "PowerShell",
+      "cmdlet"
+    ],
     "difficulty": "easy"
   },
   {
@@ -59,7 +81,11 @@
     "theme": "PowerShell",
     "question": "Quelle est la grande différence entre le pipeline PowerShell et celui de Bash ?",
     "answer": "PowerShell fait circuler des **objets** (avec des propriétés), pas du **texte** comme Bash. On filtre/trie donc directement sur les propriétés : `Get-Process | Where-Object { $_.CPU -gt 10 } | Select-Object Name`. `$_` est l'objet courant.",
-    "tags": ["PowerShell", "pipeline", "objets"],
+    "tags": [
+      "PowerShell",
+      "pipeline",
+      "objets"
+    ],
     "difficulty": "hard"
   },
   {
@@ -68,7 +94,11 @@
     "theme": "PowerShell",
     "question": "Pourquoi un script .ps1 ne s'exécute-t-il pas par défaut, et comment l'autoriser ?",
     "answer": "Par sécurité, Windows bloque l'exécution des scripts via la **stratégie d'exécution**. On l'ajuste (en admin) avec **`Set-ExecutionPolicy RemoteSigned`** : scripts locaux autorisés, scripts téléchargés exigeant une signature.",
-    "tags": ["PowerShell", "ExecutionPolicy", "sécurité"],
+    "tags": [
+      "PowerShell",
+      "ExecutionPolicy",
+      "sécurité"
+    ],
     "difficulty": "medium"
   },
   {
@@ -77,7 +107,11 @@
     "theme": "Automatisation",
     "question": "Quels sont les 5 champs d'une ligne cron, dans l'ordre ?",
     "answer": "**minute, heure, jour du mois, mois, jour de la semaine** — suivis de la commande. Ex. `0 2 * * *` = tous les jours à 02h00. Côté Windows, l'équivalent est le **Planificateur de tâches** (`schtasks`).",
-    "tags": ["cron", "automatisation", "schtasks"],
+    "tags": [
+      "cron",
+      "automatisation",
+      "schtasks"
+    ],
     "difficulty": "hard"
   },
   {
@@ -86,7 +120,11 @@
     "theme": "Bash",
     "question": "Quelles options grep pour ignorer la casse, compter, et inverser la recherche ?",
     "answer": "**`-i`** = insensible à la casse, **`-c`** = compte les lignes correspondantes, **`-v`** = inverse (lignes qui **ne** correspondent **pas**). Aussi utiles : `-n` (numéro de ligne), `-r` (récursif), `-E` (regex étendue).",
-    "tags": ["grep", "bash", "recherche"],
+    "tags": [
+      "grep",
+      "bash",
+      "recherche"
+    ],
     "difficulty": "medium"
   },
   {
@@ -95,7 +133,11 @@
     "theme": "Bash",
     "question": "Comment extraire la 1ʳᵉ colonne d'un fichier avec awk, et que vaut `$NF` ?",
     "answer": "**`awk '{print $1}' fichier`** affiche le 1er champ (séparé par des espaces). `-F:` change le séparateur (ex. `awk -F: '{print $1}' /etc/passwd`). **`$NF`** désigne le **dernier** champ de la ligne.",
-    "tags": ["awk", "bash", "colonnes"],
+    "tags": [
+      "awk",
+      "bash",
+      "colonnes"
+    ],
     "difficulty": "hard"
   },
   {
@@ -104,7 +146,12 @@
     "theme": "Bash",
     "question": "Comment obtenir un « top » des valeurs les plus fréquentes dans un fichier ?",
     "answer": "Le combo **`sort | uniq -c | sort -rn`** : `sort` trie (indispensable avant `uniq`), **`uniq -c`** regroupe et **compte** les doublons, puis `sort -rn` trie par nombre décroissant. Ex. : `awk '{print $1}' access.log | sort | uniq -c | sort -rn | head`.",
-    "tags": ["sort", "uniq", "bash", "logs"],
+    "tags": [
+      "sort",
+      "uniq",
+      "bash",
+      "logs"
+    ],
     "difficulty": "hard"
   },
   {
@@ -113,7 +160,97 @@
     "theme": "PowerShell",
     "question": "Quels sont les équivalents PowerShell de grep et du filtrage `awk` ?",
     "answer": "**`Select-String`** cherche un motif dans du texte (comme `grep`). **`Where-Object { $_.Propriété -op valeur }`** filtre des **objets** sur leurs propriétés. Ex. : `Get-Process | Where-Object { $_.CPU -gt 10 }`.",
-    "tags": ["Select-String", "Where-Object", "PowerShell"],
+    "tags": [
+      "Select-String",
+      "Where-Object",
+      "PowerShell"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "scr-014",
+    "module": "scripting",
+    "theme": "Bash",
+    "question": "Comment écrire une boucle for et une boucle while en Bash ?",
+    "answer": "**for** : `for f in *.log; do echo $f; done` (parcourt une liste). **while** : `while [ condition ]; do … ; done` (tant que la condition est vraie). `until` fait l'inverse du while.",
+    "tags": [
+      "bash",
+      "boucle"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "scr-015",
+    "module": "scripting",
+    "theme": "Bash",
+    "question": "Comment définir et appeler une fonction en Bash ?",
+    "answer": "Définition : `nom() { commandes; }`. Appel : `nom arg1 arg2`. À l'intérieur, les arguments se lisent avec `$1`, `$2`… exactement comme dans un script.",
+    "tags": [
+      "bash",
+      "fonction"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "scr-016",
+    "module": "scripting",
+    "theme": "Bash",
+    "question": "Comment affecte-t-on une variable en Bash, et pourquoi attention aux espaces ?",
+    "answer": "On écrit **`nom=valeur`** **sans espace** autour du `=` (sinon Bash croit exécuter une commande). On lit ensuite avec **`$nom`** ou `${nom}`.",
+    "tags": [
+      "bash",
+      "variables"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "scr-017",
+    "module": "scripting",
+    "theme": "PowerShell",
+    "question": "Comment découvrir et obtenir de l'aide sur les cmdlets PowerShell ?",
+    "answer": "**`Get-Command *mot*`** liste les cmdlets contenant un mot-clé ; **`Get-Help <cmdlet> -Examples`** affiche la syntaxe et des exemples. Ces deux cmdlets rendent PowerShell très explorable.",
+    "tags": [
+      "PowerShell",
+      "Get-Help",
+      "Get-Command"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "scr-018",
+    "module": "scripting",
+    "theme": "PowerShell",
+    "question": "Que représente `$_` dans un pipeline PowerShell ?",
+    "answer": "**`$_`** (ou `$PSItem`) désigne l'**objet courant** qui traverse le pipeline. Ex. : `Get-Service | Where-Object { $_.Status -eq 'Running' }` filtre sur la propriété Status de chaque objet.",
+    "tags": [
+      "PowerShell",
+      "pipeline"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "scr-019",
+    "module": "scripting",
+    "theme": "PowerShell",
+    "question": "Quels opérateurs de comparaison utilise PowerShell ?",
+    "answer": "Pas `==` ni `>` : on emploie **`-eq`** (égal), **`-ne`** (différent), **`-gt` / `-lt`** (supérieur/inférieur), **`-ge` / `-le`**, **`-like`** (joker) et **`-match`** (regex).",
+    "tags": [
+      "PowerShell",
+      "opérateurs"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "scr-020",
+    "module": "scripting",
+    "theme": "Bash",
+    "question": "Comment enchaîner des commandes selon leur succès en Bash ?",
+    "answer": "**`&&`** exécute la commande suivante **seulement si** la précédente a réussi (code 0) ; **`||`** l'exécute **seulement en cas d'échec**. Ex. : `sauvegarde.sh && echo OK || echo ÉCHEC`.",
+    "tags": [
+      "bash",
+      "exit",
+      "chaînage"
+    ],
     "difficulty": "medium"
   }
 ]

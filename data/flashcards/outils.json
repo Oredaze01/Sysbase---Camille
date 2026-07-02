@@ -5,7 +5,11 @@
     "theme": "Supervision",
     "question": "Quelle différence entre une supervision avec agent et sans agent ?",
     "answer": "**Avec agent** : un logiciel installé sur l'hôte (ex. agent Zabbix) remonte des métriques détaillées. **Sans agent** : on interroge l'équipement à distance via un protocole standard comme **SNMP**, un ping ou un test de port — pratique pour du matériel où l'on ne peut rien installer (switch, imprimante).",
-    "tags": ["supervision", "agent", "SNMP"],
+    "tags": [
+      "supervision",
+      "agent",
+      "SNMP"
+    ],
     "difficulty": "medium"
   },
   {
@@ -14,7 +18,11 @@
     "theme": "Supervision",
     "question": "À quoi servent les OID, MIB et communautés en SNMP ?",
     "answer": "**SNMP** interroge les équipements réseau. Chaque valeur a un identifiant unique, l'**OID** ; l'ensemble des OID d'un matériel est décrit dans sa **MIB** ; l'accès est protégé par une **communauté** (en v2c) ou un compte chiffré (en v3).",
-    "tags": ["SNMP", "OID", "MIB"],
+    "tags": [
+      "SNMP",
+      "OID",
+      "MIB"
+    ],
     "difficulty": "hard"
   },
   {
@@ -23,7 +31,11 @@
     "theme": "Supervision",
     "question": "Cite des outils de supervision courants.",
     "answer": "**Zabbix** (complet, agent + SNMP, auto-découverte), **Nagios** (historique, nombreux plugins), **Centreon** (basé Nagios, interface FR répandue), **Prometheus + Grafana** (métriques + tableaux de bord, orienté cloud/conteneurs).",
-    "tags": ["Zabbix", "Nagios", "Centreon"],
+    "tags": [
+      "Zabbix",
+      "Nagios",
+      "Centreon"
+    ],
     "difficulty": "easy"
   },
   {
@@ -32,7 +44,10 @@
     "theme": "Sauvegarde",
     "question": "En quoi consiste la règle de sauvegarde 3-2-1 ?",
     "answer": "**3** copies des données, sur **2** supports différents, dont **1** conservée **hors site** (idéalement hors ligne, pour résister à un rançongiciel ou un sinistre).",
-    "tags": ["sauvegarde", "3-2-1"],
+    "tags": [
+      "sauvegarde",
+      "3-2-1"
+    ],
     "difficulty": "easy"
   },
   {
@@ -41,7 +56,11 @@
     "theme": "Sauvegarde",
     "question": "Quelle différence entre sauvegarde incrémentale et différentielle ?",
     "answer": "L'**incrémentale** sauvegarde ce qui a changé **depuis la dernière sauvegarde** (économe, mais restauration = complète + toutes les incrémentales). La **différentielle** sauvegarde ce qui a changé **depuis la dernière complète** (restauration = complète + dernière différentielle seulement).",
-    "tags": ["sauvegarde", "incrémentale", "différentielle"],
+    "tags": [
+      "sauvegarde",
+      "incrémentale",
+      "différentielle"
+    ],
     "difficulty": "hard"
   },
   {
@@ -50,7 +69,11 @@
     "theme": "Sauvegarde",
     "question": "À quoi servent Veeam, Bareos et Restic ?",
     "answer": "**Veeam** : sauvegarde de **machines virtuelles** (VMware, Hyper-V), référence en entreprise. **Bareos / Bacula** : solution **libre** client-serveur pour parcs hétérogènes. **Restic / Borg** : sauvegarde **CLI** avec déduplication et chiffrement, idéale pour les serveurs Linux.",
-    "tags": ["Veeam", "Bareos", "Restic"],
+    "tags": [
+      "Veeam",
+      "Bareos",
+      "Restic"
+    ],
     "difficulty": "medium"
   },
   {
@@ -59,7 +82,11 @@
     "theme": "Sauvegarde",
     "question": "Que signifient RPO et RTO ?",
     "answer": "Le **RPO** (Recovery Point Objective) = la **perte de données** tolérée (détermine la fréquence des sauvegardes). Le **RTO** (Recovery Time Objective) = le **temps de remise en service** acceptable après un incident.",
-    "tags": ["RPO", "RTO", "PRA"],
+    "tags": [
+      "RPO",
+      "RTO",
+      "PRA"
+    ],
     "difficulty": "hard"
   },
   {
@@ -68,7 +95,11 @@
     "theme": "Gestion de parc",
     "question": "Que permet de faire GLPI ?",
     "answer": "**GLPI** combine la **gestion de parc** (inventaire du matériel, des logiciels et des licences — automatisable via un agent ou OCS Inventory) et le **helpdesk** (tickets d'incidents/demandes, SLA, base de connaissances). Il **relie** les deux : sur un ticket, on voit le matériel concerné et son historique.",
-    "tags": ["GLPI", "inventaire", "tickets"],
+    "tags": [
+      "GLPI",
+      "inventaire",
+      "tickets"
+    ],
     "difficulty": "easy"
   },
   {
@@ -77,7 +108,153 @@
     "theme": "Supervision",
     "question": "Que représentent les seuils « warning » et « critical » en supervision ?",
     "answer": "Ce sont deux niveaux d'alerte : **warning** (avertissement, à surveiller) et **critical** (critique, action requise). Quand une métrique franchit un seuil, la supervision déclenche une **alerte** (mail, notification), parfois avec **escalade** si personne ne réagit.",
-    "tags": ["supervision", "seuils", "alertes"],
+    "tags": [
+      "supervision",
+      "seuils",
+      "alertes"
+    ],
     "difficulty": "medium"
+  },
+  {
+    "id": "out-010",
+    "module": "outils",
+    "theme": "Supervision",
+    "question": "Quelle version de SNMP faut-il privilégier et pourquoi ?",
+    "answer": "**SNMP v3** : c'est la seule version qui apporte **authentification et chiffrement**. Les versions v1 et v2c transmettent la **communauté en clair**, ce qui est risqué sur un réseau non maîtrisé.",
+    "tags": [
+      "SNMP",
+      "v3",
+      "sécurité"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "out-011",
+    "module": "outils",
+    "theme": "Supervision",
+    "question": "Quelle différence entre un poll et un trap SNMP ?",
+    "answer": "En **polling**, le superviseur **interroge** régulièrement l'équipement. Un **trap** est une **notification que l'équipement envoie spontanément** (push) quand un événement survient — plus réactif pour les alertes.",
+    "tags": [
+      "SNMP",
+      "trap",
+      "poll"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "out-012",
+    "module": "outils",
+    "theme": "Supervision",
+    "question": "À quoi sert le duo Prometheus + Grafana ?",
+    "answer": "**Prometheus** **collecte et stocke** des métriques (séries temporelles) ; **Grafana** les **visualise** dans des tableaux de bord. Très répandu pour superviser conteneurs et infrastructures cloud.",
+    "tags": [
+      "Prometheus",
+      "Grafana",
+      "métriques"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "out-013",
+    "module": "outils",
+    "theme": "Sauvegarde",
+    "question": "Que copie une sauvegarde complète et quel est son inconvénient ?",
+    "answer": "La **complète** copie **toutes les données à chaque exécution**. Avantage : restauration simple (un seul jeu). Inconvénient : **volume et durée maximaux**. On la combine souvent avec des incrémentales/différentielles.",
+    "tags": [
+      "sauvegarde",
+      "complète"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "out-014",
+    "module": "outils",
+    "theme": "Sauvegarde",
+    "question": "Pourquoi utiliser des bandes LTO pour l'archivage ?",
+    "answer": "Les **bandes LTO** offrent une **grande capacité** à faible coût au To, une **longue conservation** et surtout un stockage **hors-ligne** : déconnectées, elles résistent aux rançongiciels (idéal pour le « 1 » hors site du 3-2-1).",
+    "tags": [
+      "bande",
+      "LTO",
+      "archivage"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "out-015",
+    "module": "outils",
+    "theme": "Supervision",
+    "question": "À quoi sert un serveur syslog ?",
+    "answer": "Un **serveur syslog** **centralise les journaux** (logs) de nombreux équipements en un point unique, facilitant l'**analyse**, la **corrélation** d'événements et la conservation des traces (utile en sécurité et en dépannage).",
+    "tags": [
+      "syslog",
+      "logs",
+      "centralisation"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "out-016",
+    "module": "outils",
+    "theme": "Sauvegarde",
+    "question": "Quelle différence entre un PRA et un PCA ?",
+    "answer": "Le **PRA** (Plan de Reprise d'Activité) vise à **redémarrer** le SI après un sinistre (avec une interruption). Le **PCA** (Plan de Continuité d'Activité) vise à **maintenir le service sans interruption**, plus exigeant et coûteux.",
+    "tags": [
+      "PRA",
+      "PCA",
+      "continuité"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "out-017",
+    "module": "outils",
+    "theme": "Supervision",
+    "question": "Sur quelle solution Centreon est-il basé ?",
+    "answer": "**Centreon** s'appuie historiquement sur le moteur **Nagios**, auquel il ajoute une **interface web soignée** et des fonctionnalités (cartographie, reporting). Très répandu en France.",
+    "tags": [
+      "Centreon",
+      "Nagios",
+      "supervision"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "out-018",
+    "module": "outils",
+    "theme": "Gestion de parc",
+    "question": "Comment automatiser l'inventaire des postes dans GLPI ?",
+    "answer": "Avec un **agent** déployé sur les postes (**agent GLPI natif** ou **OCS Inventory**) : il **remonte automatiquement** la configuration matérielle et logicielle vers GLPI, bien plus fiable qu'une saisie manuelle.",
+    "tags": [
+      "GLPI",
+      "OCS",
+      "inventaire"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "out-019",
+    "module": "outils",
+    "theme": "Gestion de parc",
+    "question": "Qu'est-ce qu'un SLA dans un helpdesk ?",
+    "answer": "Un **SLA** (Service Level Agreement) est un **engagement sur les délais** de traitement des tickets (prise en charge, résolution) selon leur **priorité**. GLPI permet de définir et suivre ces SLA.",
+    "tags": [
+      "SLA",
+      "helpdesk",
+      "GLPI"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "out-020",
+    "module": "outils",
+    "theme": "Sauvegarde",
+    "question": "Pourquoi tester régulièrement ses restaurations ?",
+    "answer": "Une **sauvegarde jamais testée** peut être corrompue ou incomplète sans qu'on le sache. Seul un **test de restauration** régulier prouve qu'on pourra réellement récupérer les données le jour où c'est nécessaire.",
+    "tags": [
+      "sauvegarde",
+      "restauration",
+      "test"
+    ],
+    "difficulty": "hard"
   }
 ]

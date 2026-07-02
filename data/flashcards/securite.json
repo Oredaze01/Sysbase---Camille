@@ -5,7 +5,11 @@
     "theme": "Pare-feu",
     "question": "Quelle est la différence entre un pare-feu stateful et un pare-feu stateless ?",
     "answer": "Un pare-feu **stateless** filtre chaque paquet indépendamment, selon des règles statiques (IP, port). Un pare-feu **stateful** suit l'**état des connexions** (table de sessions) : il autorise automatiquement les paquets retour d'une connexion déjà établie, ce qui est plus sûr et plus simple à configurer.",
-    "tags": ["firewall", "stateful", "filtrage"],
+    "tags": [
+      "firewall",
+      "stateful",
+      "filtrage"
+    ],
     "difficulty": "medium"
   },
   {
@@ -14,7 +18,12 @@
     "theme": "Chiffrement",
     "question": "Quelle est la différence entre chiffrement symétrique et asymétrique ?",
     "answer": "Le chiffrement **symétrique** utilise **une seule clé** partagée pour chiffrer et déchiffrer (ex. AES) — rapide, mais il faut échanger la clé de façon sûre. Le chiffrement **asymétrique** utilise une **paire clé publique / clé privée** (ex. RSA) — plus lent, mais résout l'échange de clé. En pratique on combine les deux (ex. TLS).",
-    "tags": ["chiffrement", "AES", "RSA", "TLS"],
+    "tags": [
+      "chiffrement",
+      "AES",
+      "RSA",
+      "TLS"
+    ],
     "difficulty": "medium"
   },
   {
@@ -23,7 +32,12 @@
     "theme": "PKI",
     "question": "À quoi sert une autorité de certification (CA) dans une PKI ?",
     "answer": "La **CA** (Certificate Authority) **signe les certificats numériques** pour garantir qu'une clé publique appartient bien à une entité donnée. Un client fait confiance à un certificat s'il est signé par une CA présente dans son magasin de confiance. C'est la base de la **chaîne de confiance** (PKI).",
-    "tags": ["PKI", "certificat", "CA", "confiance"],
+    "tags": [
+      "PKI",
+      "certificat",
+      "CA",
+      "confiance"
+    ],
     "difficulty": "medium"
   },
   {
@@ -32,7 +46,12 @@
     "theme": "Hachage",
     "question": "Pourquoi un mot de passe doit-il être stocké haché et non chiffré ?",
     "answer": "Le **hachage** (ex. `bcrypt`, `argon2`) est **à sens unique** : on ne peut pas retrouver le mot de passe d'origine à partir de l'empreinte. Le chiffrement est **réversible** : si la clé fuit, tous les mots de passe sont exposés. On vérifie un mot de passe en re-hachant la saisie et en comparant les empreintes (avec un **sel** pour contrer les rainbow tables).",
-    "tags": ["hachage", "mot de passe", "bcrypt", "sel"],
+    "tags": [
+      "hachage",
+      "mot de passe",
+      "bcrypt",
+      "sel"
+    ],
     "difficulty": "medium"
   },
   {
@@ -41,7 +60,11 @@
     "theme": "Contrôle d'accès",
     "question": "Qu'est-ce que le principe du moindre privilège ?",
     "answer": "Le **principe du moindre privilège** consiste à n'accorder à un utilisateur, un service ou un processus **que les droits strictement nécessaires** à sa tâche, et rien de plus. Cela réduit la surface d'attaque et limite l'impact d'une compromission.",
-    "tags": ["moindre privilège", "droits", "AAA"],
+    "tags": [
+      "moindre privilège",
+      "droits",
+      "AAA"
+    ],
     "difficulty": "easy"
   },
   {
@@ -50,7 +73,12 @@
     "theme": "VPN",
     "question": "Quels sont les deux modes d'IPsec et leur usage ?",
     "answer": "IPsec propose le mode **transport** (seule la charge utile est chiffrée, l'en-tête IP d'origine est conservé — usage hôte à hôte) et le mode **tunnel** (le paquet IP entier est chiffré et encapsulé dans un nouvel en-tête — usage site à site / VPN passerelle à passerelle).",
-    "tags": ["VPN", "IPsec", "tunnel", "transport"],
+    "tags": [
+      "VPN",
+      "IPsec",
+      "tunnel",
+      "transport"
+    ],
     "difficulty": "hard"
   },
   {
@@ -59,7 +87,11 @@
     "theme": "Concepts",
     "question": "Quelles sont les trois propriétés de la triade de sécurité (CIA / DIC) ?",
     "answer": "**Disponibilité** (le service reste accessible), **Intégrité** (les données ne sont pas altérées) et **Confidentialité** (seules les personnes autorisées y accèdent). On y ajoute souvent la **traçabilité** (savoir qui a fait quoi).",
-    "tags": ["CIA", "DIC", "concepts"],
+    "tags": [
+      "CIA",
+      "DIC",
+      "concepts"
+    ],
     "difficulty": "easy"
   },
   {
@@ -68,7 +100,13 @@
     "theme": "Chiffrement",
     "question": "Quelle est la différence entre chiffrement symétrique et asymétrique ?",
     "answer": "Le **symétrique** utilise **une seule clé** partagée pour chiffrer et déchiffrer (ex. AES) : rapide, mais il faut transmettre la clé en sûreté. L'**asymétrique** utilise une **paire clé publique/privée** (ex. RSA) : ce qui est chiffré avec la publique ne se déchiffre qu'avec la privée — plus de partage de secret, mais plus lent.",
-    "tags": ["chiffrement", "symétrique", "asymétrique", "RSA", "AES"],
+    "tags": [
+      "chiffrement",
+      "symétrique",
+      "asymétrique",
+      "RSA",
+      "AES"
+    ],
     "difficulty": "medium"
   },
   {
@@ -77,7 +115,11 @@
     "theme": "Chiffrement",
     "question": "Comment fonctionne une signature numérique ?",
     "answer": "On **hache** le message puis on **chiffre l'empreinte avec sa clé privée**. Le destinataire la déchiffre avec la **clé publique** de l'expéditeur et compare les empreintes. Cela garantit à la fois l'**authenticité** (l'auteur) et l'**intégrité** (non modifié).",
-    "tags": ["signature", "hachage", "clé privée"],
+    "tags": [
+      "signature",
+      "hachage",
+      "clé privée"
+    ],
     "difficulty": "hard"
   },
   {
@@ -86,7 +128,11 @@
     "theme": "Chiffrement",
     "question": "Pourquoi TLS combine-t-il chiffrement asymétrique et symétrique ?",
     "answer": "TLS utilise l'**asymétrique** (lent mais sûr) uniquement pour **échanger une clé de session**, puis chiffre tout le trafic en **symétrique** (rapide). On obtient ainsi un échange de clé sécurisé **et** de bonnes performances sur de gros volumes.",
-    "tags": ["TLS", "hybride", "HTTPS"],
+    "tags": [
+      "TLS",
+      "hybride",
+      "HTTPS"
+    ],
     "difficulty": "medium"
   },
   {
@@ -95,7 +141,10 @@
     "theme": "Durcissement",
     "question": "Qu'est-ce que la défense en profondeur ?",
     "answer": "C'est empiler **plusieurs couches** de sécurité (pare-feu, segmentation, antivirus, authentification, chiffrement, sauvegardes…) plutôt que de miser sur une seule. Si une couche cède, les suivantes limitent les dégâts.",
-    "tags": ["défense en profondeur", "durcissement"],
+    "tags": [
+      "défense en profondeur",
+      "durcissement"
+    ],
     "difficulty": "medium"
   },
   {
@@ -104,7 +153,11 @@
     "theme": "Authentification",
     "question": "Sur quels types de facteurs repose l'authentification multifacteur (MFA) ?",
     "answer": "Sur la combinaison d'au moins deux facteurs de **catégories différentes** : ce qu'on **sait** (mot de passe), ce qu'on **a** (téléphone, clé physique), et ce qu'on **est** (biométrie). Cela rend un mot de passe volé insuffisant à lui seul.",
-    "tags": ["MFA", "2FA", "authentification"],
+    "tags": [
+      "MFA",
+      "2FA",
+      "authentification"
+    ],
     "difficulty": "easy"
   },
   {
@@ -113,7 +166,99 @@
     "theme": "Menaces",
     "question": "Quelle différence entre un virus, un ver et un cheval de Troie ?",
     "answer": "Un **virus** s'attache à un fichier et a besoin d'une action pour se propager. Un **ver** (worm) se propage **seul** sur le réseau. Un **cheval de Troie** se fait passer pour un logiciel légitime pour s'introduire. Un **rançongiciel** (ransomware) chiffre les données et exige une rançon.",
-    "tags": ["malware", "virus", "ver", "ransomware"],
+    "tags": [
+      "malware",
+      "virus",
+      "ver",
+      "ransomware"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "sec-014",
+    "module": "securite",
+    "theme": "Réseau",
+    "question": "Qu'est-ce qu'une DMZ ?",
+    "answer": "Une **DMZ** (zone démilitarisée) est un **segment réseau tampon** hébergeant les services accessibles de l'extérieur (web, mail), **isolé du LAN** par un pare-feu. Si un serveur exposé est compromis, l'attaquant n'atteint pas directement le réseau interne.",
+    "tags": [
+      "DMZ",
+      "segmentation"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "sec-015",
+    "module": "securite",
+    "theme": "Détection",
+    "question": "Quelle différence entre un IDS et un IPS ?",
+    "answer": "Un **IDS** (Intrusion Detection System) **détecte et alerte** sur une activité suspecte. Un **IPS** (Intrusion Prevention System), placé **en coupure**, peut en plus **bloquer** le trafic malveillant en temps réel.",
+    "tags": [
+      "IDS",
+      "IPS"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "sec-016",
+    "module": "securite",
+    "theme": "Hachage",
+    "question": "Pourquoi ajouter un sel (salt) au hachage d'un mot de passe ?",
+    "answer": "Le **sel** est une valeur aléatoire ajoutée avant le hachage. Il garantit que **deux mots de passe identiques ont des empreintes différentes** et casse l'efficacité des **tables précalculées** (rainbow tables).",
+    "tags": [
+      "hachage",
+      "sel",
+      "mot de passe"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "sec-017",
+    "module": "securite",
+    "theme": "Pare-feu",
+    "question": "Quelles sont les trois chaînes iptables et la bonne politique par défaut ?",
+    "answer": "**INPUT** (trafic vers la machine), **OUTPUT** (émis par la machine), **FORWARD** (qui traverse la machine). Bonne pratique : **politique par défaut DROP** (tout interdire), puis autoriser explicitement le nécessaire — sans oublier `lo` et l'état `ESTABLISHED`.",
+    "tags": [
+      "iptables",
+      "pare-feu",
+      "chaînes"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "sec-018",
+    "module": "securite",
+    "theme": "Menaces",
+    "question": "Qu'est-ce que le phishing (hameçonnage) ?",
+    "answer": "Une attaque d'**ingénierie sociale** : usurper une identité de confiance (faux mail, faux site) pour pousser la victime à **divulguer** identifiants ou données, ou à cliquer sur un lien piégé. La sensibilisation reste la meilleure parade.",
+    "tags": [
+      "phishing",
+      "ingénierie sociale"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "sec-019",
+    "module": "securite",
+    "theme": "Menaces",
+    "question": "Qu'est-ce qu'une faille zero-day ?",
+    "answer": "Une vulnérabilité **exploitée avant qu'un correctif n'existe** (l'éditeur a « zéro jour » pour réagir). Particulièrement dangereuse car aucune mise à jour ne protège encore : on compte alors sur la défense en profondeur.",
+    "tags": [
+      "zero-day",
+      "vulnérabilité"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "sec-020",
+    "module": "securite",
+    "theme": "Authentification",
+    "question": "À quoi sert un serveur RADIUS ?",
+    "answer": "**RADIUS** centralise l'**AAA** (Authentification, Autorisation, Accounting) : il vérifie les identifiants pour l'accès au réseau (Wi-Fi 802.1X, VPN, équipements). Un compte unique et journalisé au lieu de mots de passe locaux dispersés.",
+    "tags": [
+      "RADIUS",
+      "AAA",
+      "authentification"
+    ],
     "difficulty": "medium"
   }
 ]
