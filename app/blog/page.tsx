@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { CalendarDays, ArrowRight } from "lucide-react";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts, getAllTags } from "@/lib/blog";
+import { PostCard } from "@/components/PostCard";
 
 export const metadata = {
   title: "Blog",
@@ -10,6 +10,7 @@ export const metadata = {
 
 export default function BlogPage() {
   const posts = getAllPosts();
+  const tags = getAllTags();
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -20,6 +21,21 @@ export default function BlogPage() {
         </p>
       </header>
 
+      {tags.length > 0 && (
+        <nav aria-label="Explorer par thème" className="mb-6 flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <Link
+              key={tag.slug}
+              href={`/blog/tag/${tag.slug}`}
+              className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1 text-xs text-muted transition hover:border-primary-mid/50 hover:text-primary"
+            >
+              #{tag.tag}
+              <span className="text-[10px] text-muted/70">{tag.count}</span>
+            </Link>
+          ))}
+        </nav>
+      )}
+
       {posts.length === 0 ? (
         <p className="rounded-xl border border-border bg-card p-10 text-center text-muted">
           Aucun article pour l&apos;instant.
@@ -28,37 +44,7 @@ export default function BlogPage() {
         <ul className="space-y-3">
           {posts.map((post) => (
             <li key={post.slug}>
-              <Link
-                href={post.href}
-                className="block rounded-xl border border-border bg-card p-5 transition hover:border-primary-mid/50"
-              >
-                <span className="inline-flex items-center gap-1.5 text-xs text-muted">
-                  <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
-                  {new Date(post.date).toLocaleDateString("fr-FR", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
-                </span>
-                <h2 className="mt-1.5 text-lg font-medium text-text">
-                  {post.title}
-                </h2>
-                <p className="mt-1 text-sm text-muted">{post.description}</p>
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  {post.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded bg-white/5 px-1.5 py-0.5 text-[11px] text-muted"
-                    >
-                      #{tag}
-                    </span>
-                  ))}
-                  <span className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-primary">
-                    Lire
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
+              <PostCard post={post} />
             </li>
           ))}
         </ul>

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { MODULES } from "@/data/modules";
 import { getAllFiches } from "@/lib/mdx";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts, getAllTags } from "@/lib/blog";
 import { getQuiz } from "@/lib/quiz";
 import { getAllCourses } from "@/lib/courses";
 
@@ -74,6 +74,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  // Pages d'archive par tag du blog.
+  const tagEntries: MetadataRoute.Sitemap = getAllTags().map((tag) => ({
+    url: `${BASE}/blog/tag/${tag.slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.5,
+  }));
+
   // Cours et chapitres.
   const courseEntries: MetadataRoute.Sitemap = getAllCourses().flatMap((c) => [
     { url: `${BASE}${c.href}`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
@@ -85,5 +93,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ]);
 
-  return [...staticEntries, ...moduleEntries, ...ficheEntries, ...postEntries, ...courseEntries];
+  return [
+    ...staticEntries,
+    ...moduleEntries,
+    ...ficheEntries,
+    ...postEntries,
+    ...tagEntries,
+    ...courseEntries,
+  ];
 }

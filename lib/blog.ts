@@ -44,6 +44,54 @@ export function getAllPosts(): PostMeta[] {
   return posts.sort((a, b) => b.date.localeCompare(a.date));
 }
 
+/** Normalise un tag en slug d'URL (minuscules, sans accents ni espaces). */
+export function tagToSlug(tag: string): string {
+  return tag
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/** Un tag et son nombre d'occurrences. */
+export interface TagInfo {
+  /** Libellé d'origine (avec accents), ex. « réseaux ». */
+  tag: string;
+  /** Slug d'URL, ex. « reseaux ». */
+  slug: string;
+  /** Nombre d'articles portant ce tag. */
+  count: number;
+}
+
+/** Tous les tags dédupliqués, triés par fréquence puis alphabétiquement. */
+export function getAllTags(): TagInfo[] {
+  const map = new Map<string, TagInfo>();
+  for (const post of getAllPosts()) {
+    for (const tag of post.tags) {
+      const slug = tagToSlug(tag);
+      const existing = map.get(slug);
+      if (existing) existing.count += 1;
+      else map.set(slug, { tag, slug, count: 1 });
+    }
+  }
+  return [...map.values()].sort(
+    (a, b) => b.count - a.count || a.tag.localeCompare(b.tag),
+  );
+}
+
+/** Articles portant un tag donné (identifié par son slug). */
+export function getPostsByTag(slug: string): PostMeta[] {
+  return getAllPosts().filter((post) =>
+    post.tags.some((tag) => tagToSlug(tag) === slug),
+  );
+}
+
+/** Libellé d'origine d'un tag à partir de son slug, ou `null` s'il n'existe pas. */
+export function getTagLabel(slug: string): string | null {
+  return getAllTags().find((t) => t.slug === slug)?.tag ?? null;
+}
+
 /** Un article par slug, ou `null` s'il n'existe pas. */
 export function getPost(slug: string): Post | null {
   const filePath = path.join(BLOG_DIR, `${slug}.mdx`);

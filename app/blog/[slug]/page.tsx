@@ -5,7 +5,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeShiki from "@shikijs/rehype";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft, CalendarDays } from "lucide-react";
-import { getAllPosts, getPost } from "@/lib/blog";
+import { getAllPosts, getPost, tagToSlug } from "@/lib/blog";
 import { mdxComponents } from "@/components/MDXComponents";
 
 interface PostPageProps {
@@ -72,9 +72,13 @@ export default async function PostPage({ params }: PostPageProps) {
           </span>
           <span className="flex flex-wrap gap-1.5">
             {post.tags.map((tag) => (
-              <span key={tag} className="rounded bg-white/5 px-1.5 py-0.5">
+              <Link
+                key={tag}
+                href={`/blog/tag/${tagToSlug(tag)}`}
+                className="rounded bg-white/5 px-1.5 py-0.5 transition hover:bg-primary/15 hover:text-primary"
+              >
                 #{tag}
-              </span>
+              </Link>
             ))}
           </span>
         </div>
