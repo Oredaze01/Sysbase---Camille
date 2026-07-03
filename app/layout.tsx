@@ -9,6 +9,7 @@ import { MODULES } from "@/data/modules";
 import { getAllFlashcards } from "@/lib/flashcards";
 import { getAllFiches } from "@/lib/mdx";
 import { getAllQuizQuestions } from "@/lib/quiz";
+import { getAllCourses } from "@/lib/courses";
 
 const DESCRIPTION =
   "Plateforme de révision pour les certifications IT : fiches, flashcards et quiz. Modules Réseaux, Active Directory, Linux, Sécurité, Virtualisation et Scripting.";
@@ -47,6 +48,7 @@ export default function RootLayout({
     flashcards: allCards.length,
     fiches: getAllFiches().length,
     quiz: getAllQuizQuestions().length,
+    cours: getAllCourses().length,
   };
   const allCardIds = allCards.map((card) => card.id);
 

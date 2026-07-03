@@ -9,6 +9,7 @@ import {
   FileText,
   HelpCircle,
   Dumbbell,
+  GraduationCap,
   Newspaper,
   Server,
   Info,
@@ -22,6 +23,7 @@ export interface SidebarCounts {
   flashcards: number;
   fiches: number;
   quiz: number;
+  cours: number;
 }
 
 export interface NavContentProps {
@@ -58,6 +60,7 @@ export function NavContent({ counts, allCardIds, onNavigate }: NavContentProps) 
     { href: "/", label: "Modules", icon: LayoutGrid, badge: counts.modules },
     { href: "/flashcards", label: "Flashcards", icon: Layers, badge: counts.flashcards },
     { href: "/fiches", label: "Fiches tuto", icon: FileText, badge: counts.fiches },
+    { href: "/cours", label: "Cours", icon: GraduationCap, badge: counts.cours },
     { href: "/quiz", label: "Quiz QCM", icon: HelpCircle, badge: counts.quiz },
     { href: "/exercices", label: "Exercices", icon: Dumbbell },
   ];

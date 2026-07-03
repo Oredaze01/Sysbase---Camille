@@ -3,6 +3,7 @@ import { MODULES } from "@/data/modules";
 import { getAllFiches } from "@/lib/mdx";
 import { getAllPosts } from "@/lib/blog";
 import { getQuiz } from "@/lib/quiz";
+import { getAllCourses } from "@/lib/courses";
 
 const BASE = "https://sysbase.fr";
 
@@ -15,11 +16,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/flashcards",
     "/fiches",
     "/recherche",
+    "/quiz",
     "/exercices",
     "/exercices/subnetting",
     "/exercices/binaire",
+    "/exercices/vlsm",
+    "/exercices/routage",
+    "/exercices/acl",
+    "/exercices/meme-reseau",
+    "/exercices/chmod",
+    "/cours",
     "/blog",
     "/a-propos",
+    "/camille",
   ];
   const staticEntries: MetadataRoute.Sitemap = staticPaths.map((path) => ({
     url: `${BASE}${path}`,
@@ -65,5 +74,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticEntries, ...moduleEntries, ...ficheEntries, ...postEntries];
+  // Cours et chapitres.
+  const courseEntries: MetadataRoute.Sitemap = getAllCourses().flatMap((c) => [
+    { url: `${BASE}${c.href}`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    ...c.chapters.map((ch) => ({
+      url: `${BASE}/cours/${c.slug}/${ch.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ]);
+
+  return [...staticEntries, ...moduleEntries, ...ficheEntries, ...postEntries, ...courseEntries];
 }
