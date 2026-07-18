@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Play, Layers } from "lucide-react";
+import { Play, Layers, NotebookText } from "lucide-react";
 import { SearchBar } from "@/components/SearchBar";
 import { MobileNav } from "@/components/layout/MobileNav";
 import type { SidebarCounts } from "@/components/layout/NavContent";
@@ -31,6 +31,13 @@ export function TopBar({ counts, allCardIds }: TopBarProps) {
         >
           <Play className="h-4 w-4" aria-hidden="true" />
           Quiz rapide
+        </Link>
+        <Link
+          href="/memos"
+          className="hidden items-center gap-1.5 rounded-md border border-border px-3 py-2 text-xs text-muted transition hover:border-primary/60 hover:text-text sm:inline-flex"
+        >
+          <NotebookText className="h-4 w-4" aria-hidden="true" />
+          Mémos
         </Link>
         <Link
           href="/flashcards"

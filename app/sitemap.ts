@@ -4,6 +4,7 @@ import { getAllFiches } from "@/lib/mdx";
 import { getAllPosts, getAllTags } from "@/lib/blog";
 import { getQuiz } from "@/lib/quiz";
 import { getAllCourses } from "@/lib/courses";
+import { getAllMemos } from "@/lib/memos";
 
 const BASE = "https://sysbase.fr";
 
@@ -26,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/exercices/meme-reseau",
     "/exercices/chmod",
     "/cours",
+    "/memos",
     "/blog",
     "/a-propos",
     "/camille",
@@ -82,6 +84,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
+  // Fiches Mémos.
+  const memoEntries: MetadataRoute.Sitemap = getAllMemos().map((memo) => ({
+    url: `${BASE}${memo.href}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
   // Cours et chapitres.
   const courseEntries: MetadataRoute.Sitemap = getAllCourses().flatMap((c) => [
     { url: `${BASE}${c.href}`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
@@ -99,6 +109,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...ficheEntries,
     ...postEntries,
     ...tagEntries,
+    ...memoEntries,
     ...courseEntries,
   ];
 }

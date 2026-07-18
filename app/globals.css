@@ -24,4 +24,74 @@
   *:focus-visible {
     @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-bg;
   }
+
+  /* Défilement doux pour les ancres (« Haut de page ») */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/*
+ * Rendu du markdown converti en HTML (Mémos, cheatsheets).
+ * Reproduit le style des composants MDX pour rester cohérent avec le site.
+ */
+@layer components {
+  .markdown {
+    @apply text-sm leading-relaxed text-text/90;
+  }
+  .markdown h1 {
+    @apply mb-4 mt-8 text-2xl font-semibold text-text first:mt-0;
+  }
+  .markdown h2 {
+    @apply mb-3 mt-8 border-b border-border pb-1.5 text-xl font-semibold text-text;
+  }
+  .markdown h3 {
+    @apply mb-2 mt-6 text-lg font-medium text-text;
+  }
+  .markdown p {
+    @apply my-3;
+  }
+  .markdown ul {
+    @apply my-3 list-disc space-y-1.5 pl-5 marker:text-muted;
+  }
+  .markdown ol {
+    @apply my-3 list-decimal space-y-1.5 pl-5 marker:text-muted;
+  }
+  .markdown li {
+    @apply leading-relaxed;
+  }
+  .markdown a {
+    @apply font-medium text-primary underline underline-offset-2 hover:text-primary-mid;
+  }
+  .markdown strong {
+    @apply font-semibold text-text;
+  }
+  .markdown blockquote {
+    @apply my-4 border-l-2 border-primary-mid/60 bg-card py-2 pl-4 pr-3 italic text-muted;
+  }
+  /* Code inline uniquement (les blocs Shiki gardent leur propre style). */
+  .markdown :not(pre) > code {
+    @apply rounded bg-white/10 px-1 py-0.5 font-mono text-[0.85em] text-primary;
+  }
+  .markdown pre {
+    @apply my-4 overflow-x-auto rounded-lg border border-border p-4 text-[13px] leading-relaxed;
+  }
+  .markdown pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+  .markdown table {
+    @apply my-4 block w-full overflow-x-auto border-collapse text-sm;
+  }
+  .markdown th {
+    @apply border border-border bg-card px-3 py-2 text-left font-medium text-text;
+  }
+  .markdown td {
+    @apply border border-border px-3 py-2 text-text/90;
+  }
+  .markdown hr {
+    @apply my-6 border-border;
+  }
+  .markdown img {
+    @apply my-4 h-auto max-w-full rounded-lg border border-border;
+  }
 }

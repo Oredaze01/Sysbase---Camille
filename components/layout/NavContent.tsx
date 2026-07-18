@@ -10,6 +10,7 @@ import {
   HelpCircle,
   Dumbbell,
   GraduationCap,
+  NotebookText,
   Newspaper,
   Server,
   Info,
@@ -24,6 +25,7 @@ export interface SidebarCounts {
   fiches: number;
   quiz: number;
   cours: number;
+  memos: number;
 }
 
 export interface NavContentProps {
@@ -58,6 +60,7 @@ export function NavContent({ counts, allCardIds, onNavigate }: NavContentProps) 
 
   const revisionLinks: NavLink[] = [
     { href: "/", label: "Modules", icon: LayoutGrid, badge: counts.modules },
+    { href: "/memos", label: "Mémos", icon: NotebookText, badge: counts.memos },
     { href: "/flashcards", label: "Flashcards", icon: Layers, badge: counts.flashcards },
     { href: "/fiches", label: "Fiches tuto", icon: FileText, badge: counts.fiches },
     { href: "/cours", label: "Cours", icon: GraduationCap, badge: counts.cours },
