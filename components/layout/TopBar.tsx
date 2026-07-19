@@ -40,18 +40,20 @@ export function TopBar({ counts, allCardIds }: TopBarProps) {
           Réviser
         </Link>
         <Link
-          href="/cheatsheets"
-          className="hidden items-center gap-1.5 rounded-md border border-border px-3 py-2 text-xs text-muted transition hover:border-primary/60 hover:text-text sm:inline-flex"
-        >
-          <SquareTerminal className="h-4 w-4" aria-hidden="true" />
-          Cheatsheets
-        </Link>
-        <Link
           href="/memos"
+          aria-label="Mémos"
           className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-xs font-medium text-white transition hover:bg-primary/90"
         >
           <NotebookText className="h-4 w-4" aria-hidden="true" />
-          Mémos
+          <span className="hidden sm:inline">Mémos</span>
+        </Link>
+        <Link
+          href="/cheatsheets"
+          aria-label="Cheatsheets"
+          className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-xs font-medium text-white transition hover:bg-primary/90"
+        >
+          <SquareTerminal className="h-4 w-4" aria-hidden="true" />
+          <span className="hidden sm:inline">Cheatsheets</span>
         </Link>
       </div>
     </header>
