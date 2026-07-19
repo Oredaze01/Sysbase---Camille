@@ -5,6 +5,7 @@ import { getAllPosts, getAllTags } from "@/lib/blog";
 import { getQuiz } from "@/lib/quiz";
 import { getAllCourses } from "@/lib/courses";
 import { getAllMemos } from "@/lib/memos";
+import { getAllCheatsheets } from "@/lib/cheatsheets";
 
 const BASE = "https://sysbase.fr";
 
@@ -28,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/exercices/chmod",
     "/cours",
     "/memos",
+    "/cheatsheets",
     "/blog",
     "/a-propos",
     "/camille",
@@ -92,6 +94,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
+  // Cheatsheets.
+  const cheatsheetEntries: MetadataRoute.Sitemap = getAllCheatsheets().map((s) => ({
+    url: `${BASE}${s.href}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
   // Cours et chapitres.
   const courseEntries: MetadataRoute.Sitemap = getAllCourses().flatMap((c) => [
     { url: `${BASE}${c.href}`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
@@ -110,6 +120,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...postEntries,
     ...tagEntries,
     ...memoEntries,
+    ...cheatsheetEntries,
     ...courseEntries,
   ];
 }

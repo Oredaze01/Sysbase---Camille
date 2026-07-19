@@ -11,6 +11,7 @@ import {
   Dumbbell,
   GraduationCap,
   NotebookText,
+  SquareTerminal,
   Newspaper,
   Server,
   Info,
@@ -26,6 +27,7 @@ export interface SidebarCounts {
   quiz: number;
   cours: number;
   memos: number;
+  cheatsheets: number;
 }
 
 export interface NavContentProps {
@@ -61,6 +63,7 @@ export function NavContent({ counts, allCardIds, onNavigate }: NavContentProps) 
   const revisionLinks: NavLink[] = [
     { href: "/", label: "Modules", icon: LayoutGrid, badge: counts.modules },
     { href: "/memos", label: "Mémos", icon: NotebookText, badge: counts.memos },
+    { href: "/cheatsheets", label: "Cheatsheets", icon: SquareTerminal, badge: counts.cheatsheets },
     { href: "/flashcards", label: "Flashcards", icon: Layers, badge: counts.flashcards },
     { href: "/fiches", label: "Fiches tuto", icon: FileText, badge: counts.fiches },
     { href: "/cours", label: "Cours", icon: GraduationCap, badge: counts.cours },

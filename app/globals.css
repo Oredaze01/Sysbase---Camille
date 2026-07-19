@@ -43,10 +43,10 @@
     @apply mb-4 mt-8 text-2xl font-semibold text-text first:mt-0;
   }
   .markdown h2 {
-    @apply mb-3 mt-8 border-b border-border pb-1.5 text-xl font-semibold text-text;
+    @apply mb-3 mt-8 scroll-mt-4 border-b border-border pb-1.5 text-xl font-semibold text-text;
   }
   .markdown h3 {
-    @apply mb-2 mt-6 text-lg font-medium text-text;
+    @apply mb-2 mt-6 scroll-mt-4 text-lg font-medium text-text;
   }
   .markdown p {
     @apply my-3;
