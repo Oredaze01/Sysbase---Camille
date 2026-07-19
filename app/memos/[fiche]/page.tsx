@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getAllMemos, getMemo, MEMO_TYPES } from "@/lib/memos";
 import { renderMarkdown } from "@/lib/markdown";
 
@@ -40,7 +40,7 @@ export default async function FichePage({ params }: FichePageProps) {
   const next = idx < sameDomain.length - 1 ? sameDomain[idx + 1] : null;
 
   return (
-    <article id="top" className="mx-auto max-w-3xl">
+    <article className="mx-auto max-w-3xl">
       <div className="mb-4 flex items-center gap-2 text-xs text-muted">
         <Link href="/memos" className="inline-flex items-center gap-1.5 transition hover:text-text">
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -69,19 +69,9 @@ export default async function FichePage({ params }: FichePageProps) {
         dangerouslySetInnerHTML={{ __html: html }}
       />
 
-      {/* Pied : haut de page + navigation */}
+      {/* Pied : navigation précédent / suivant */}
       <nav className="mt-10 border-t border-border pt-5">
-        <div className="flex justify-center">
-          <a
-            href="#top"
-            className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-2 text-xs text-muted transition hover:border-primary/60 hover:text-text"
-          >
-            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-            Haut de page
-          </a>
-        </div>
-
-        <div className="mt-4 flex items-stretch justify-between gap-3">
+        <div className="flex items-stretch justify-between gap-3">
           {prev ? (
             <Link
               href={prev.href}

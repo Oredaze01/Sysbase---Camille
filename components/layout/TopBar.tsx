@@ -33,18 +33,18 @@ export function TopBar({ counts, allCardIds }: TopBarProps) {
           Quiz rapide
         </Link>
         <Link
-          href="/memos"
-          className="hidden items-center gap-1.5 rounded-md border border-border px-3 py-2 text-xs text-muted transition hover:border-primary/60 hover:text-text sm:inline-flex"
-        >
-          <NotebookText className="h-4 w-4" aria-hidden="true" />
-          Mémos
-        </Link>
-        <Link
           href="/flashcards"
-          className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-xs font-medium text-white transition hover:bg-primary/90"
+          className="hidden items-center gap-1.5 rounded-md border border-border px-3 py-2 text-xs text-muted transition hover:border-primary/60 hover:text-text sm:inline-flex"
         >
           <Layers className="h-4 w-4" aria-hidden="true" />
           Réviser
+        </Link>
+        <Link
+          href="/memos"
+          className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-xs font-medium text-white transition hover:bg-primary/90"
+        >
+          <NotebookText className="h-4 w-4" aria-hidden="true" />
+          Mémos
         </Link>
       </div>
     </header>
